@@ -1,10 +1,16 @@
 type RequestState =
   | { status: "loading" }
   | { status: "success"; data: string[] }
-  | { status: "error"; message: string };
+  | { status: "error"; message: string }
+  | { status: "cancelled"}
+  ;
 
 const loadingObject: RequestState = {
   status: "loading",
+};
+
+const cancelledObject: RequestState ={
+    status: "cancelled"
 };
 
 const successObject: RequestState = {
@@ -17,6 +23,9 @@ const errorObject: RequestState = {
   message: "Unable to load data",
 };
 
+function assertNever(value: never) : never {
+    throw new Error(`Unexpected state: ${value}`);
+}
 function handleRequest(state: RequestState) {
   switch (state.status) {
     case "loading":
@@ -28,9 +37,15 @@ function handleRequest(state: RequestState) {
     case "error":
       console.log(state.message);
       break;
+    case "cancelled":
+        console.log("Cancelled!");
+        break;
+    default:
+        assertNever(state)
   }
 }
 
 handleRequest(loadingObject);
 handleRequest(successObject);
 handleRequest(errorObject);
+handleRequest(cancelledObject);
