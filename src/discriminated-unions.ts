@@ -1,9 +1,8 @@
 type RequestState =
   | { status: "loading" }
-  | { status: "success"; data: string[] }
-  | { status: "error"; message: string }
-  | { status: "cancelled"}
-  ;
+  | { status: "success"; data: string[]; }
+  | { status: "error"; message: string; }
+  | { status: "cancelled"};
 
 const loadingObject: RequestState = {
   status: "loading",
